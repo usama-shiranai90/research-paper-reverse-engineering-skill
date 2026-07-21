@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220">
+  <rect width="360" height="220" fill="white"/>
+  <text x="180" y="18" text-anchor="middle" font-size="13">Test accuracy vs epoch</text>
+  <line x1="45" y1="185" x2="330" y2="185" stroke="black"/>
+  <line x1="45" y1="30"  x2="45"  y2="185" stroke="black"/>
+  <text x="187" y="210" text-anchor="middle" font-size="11">epoch</text>
+  <text x="14" y="110" text-anchor="middle" font-size="11" transform="rotate(-90 14 110)">top-1 %</text>
+  <polyline fill="none" stroke="#888" stroke-width="2"
+    points="45,150 120,90 200,70 280,63 330,60"/>
+  <polyline fill="none" stroke="#1f77b4" stroke-width="2"
+    points="45,150 120,84 200,63 280,55 330,52"/>
+  <text x="250" y="70" font-size="10" fill="#888">baseline (93.0)</text>
+  <text x="250" y="48" font-size="10" fill="#1f77b4">+label smooth (93.8)</text>
+</svg>

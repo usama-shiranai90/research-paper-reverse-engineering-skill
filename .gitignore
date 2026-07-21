@@ -1,0 +1,45 @@
+# Reproduction working directories (per-paper state produced at runtime)
+/runs/
+*/experiments/
+*/paper/structure.json
+findings.md
+assumptions.md
+claims.jsonl
+environment.lock
+
+# Datasets, checkpoints, large research assets
+data/
+datasets/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.npz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Trackio / logs
+trackio_logs/
+*.log
+wandb/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local source bundles and design inputs (source tree is authoritative)
+*.plugin
+*.bundle
+/resource/
+
+# Root-level extraction scratch files retained outside version control
+/SKILL.md
+/losses.py
