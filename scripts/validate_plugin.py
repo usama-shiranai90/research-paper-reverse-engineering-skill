@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the ReproScope plugin structure.
+"""Validate the Awesome Reproducibility plugin structure.
 
 Checks both Codex and Claude compatibility manifests plus skill structure:
 - .codex-plugin/plugin.json and .claude-plugin/plugin.json exist and are valid JSON

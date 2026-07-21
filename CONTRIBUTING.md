@@ -1,11 +1,11 @@
-# Contributing to ReproScope
+# Contributing to Awesome Reproducibility
 
 Thanks for helping build an open, honest reproduction toolkit. Contributions of
 skills, ingest backends, domain packs, and eval sets are all welcome.
 
 ## The one non-negotiable principle
 
-**ReproScope produces careful, checkable evidence and helps reproduce honest work. It
+**Awesome Reproducibility produces careful, checkable evidence and helps reproduce honest work. It
 does not accuse people.** Any contribution to `discrepancy-analysis` (or anything that
 touches how we report mismatches) must keep the discipline: state the arithmetic, list
 the benign explanations, classify the outcome, and stop. No feature should infer or

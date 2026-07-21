@@ -1,13 +1,14 @@
-# ReproScope
+# Awesome Reproducibility
 
-### Turn research papers into runnable, traceable reproductions.
+### Paper2Code for reproducible research.
 
-ReproScope is an agent-driven toolkit for reproducing claims from computer science,
-machine learning, and mathematics papers—even when the original code is missing.
-It converts a paper into atomic claims, reconstructs the method as Python, runs
-budget-aware experiments, and records exactly what reproduced, what did not, and why.
+Awesome Reproducibility is an agent-driven **paper2code** toolkit: it turns research
+papers into runnable, traceable Python so their published claims can be reproduced—even
+when the original code is missing. It converts a paper into atomic claims, reconstructs
+the method, runs budget-aware experiments, and records exactly what reproduced, what
+did not, and why.
 
-[![CI](https://github.com/usama-shiranai90/reproscope/actions/workflows/validate.yml/badge.svg)](https://github.com/usama-shiranai90/reproscope/actions/workflows/validate.yml)
+[![CI](https://github.com/usama-shiranai90/awesome-reproducibility/actions/workflows/validate.yml/badge.svg)](https://github.com/usama-shiranai90/awesome-reproducibility/actions/workflows/validate.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Codex Plugin](https://img.shields.io/badge/Codex-plugin-111827)](.codex-plugin/plugin.json)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-D97757)](.claude-plugin/plugin.json)
@@ -15,11 +16,12 @@ budget-aware experiments, and records exactly what reproduced, what did not, and
 > Reproduce evidence, not impressions. Every claim, assumption, code unit, and result
 > remains traceable to the paper.
 
-## Why ReproScope?
+## From paper to code—and code to evidence
 
 Published results are often difficult to validate: code may be unavailable,
 hyperparameters may be incomplete, and a headline metric may hide several independent
-claims. ReproScope creates an auditable path from source material to evidence.
+claims. Awesome Reproducibility creates an auditable paper2code path from source
+material to executable evidence.
 
 - **Claim-level verification** — evaluate each result independently instead of giving
   an entire paper a simplistic pass/fail verdict.
@@ -86,8 +88,8 @@ flowchart LR
 ## Quick start
 
 ```bash
-git clone https://github.com/usama-shiranai90/reproscope.git
-cd reproscope
+git clone https://github.com/usama-shiranai90/awesome-reproducibility.git
+cd awesome-reproducibility
 python scripts/validate_plugin.py
 ```
 
@@ -118,7 +120,7 @@ Both integrations share the same skills, evidence schema, and loop contract.
 
 ## Loop and context engineering
 
-ReproScope treats agent work as an observable control loop rather than one long
+Awesome Reproducibility treats agent work as an observable control loop rather than one long
 prompt. Every iteration reads durable state, selects one unresolved claim, defines an
 artifact and verifier, performs the cheapest informative action, and records the
 outcome.
@@ -135,7 +137,7 @@ publication, destructive actions, or claims about research misconduct.
 ## Repository structure
 
 ```text
-reproscope/
+awesome-reproducibility/
 ├── .codex-plugin/      # Codex plugin manifest
 ├── .claude-plugin/     # Claude Code compatibility manifest
 ├── agents/             # end-to-end reproduction orchestrator
@@ -159,7 +161,7 @@ reproscope/
 
 ## Project status
 
-ReproScope is an early-stage open-source project. The plugin structure, core skills,
+Awesome Reproducibility is an early-stage open-source project. The plugin structure, core skills,
 loop controls, CI validation, and a toy reconstruction are available. Real-world
 paper evaluations and additional domain packs are the next priority.
 

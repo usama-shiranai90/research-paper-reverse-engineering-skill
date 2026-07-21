@@ -1,4 +1,4 @@
-# ReproScope loop contract
+# Awesome Reproducibility loop contract
 
 This file defines the control loop around the reproduction skills. A run is complete only when evidence has been produced, independently checked, and written to durable state.
 

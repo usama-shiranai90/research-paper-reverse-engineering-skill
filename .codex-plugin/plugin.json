@@ -1,19 +1,19 @@
 {
-  "name": "reproscope",
-  "version": "0.3.0",
-  "description": "Claim-by-claim paper reproduction with traceable Python reconstruction, bounded agent loops, and durable context.",
+  "name": "awesome-reproducibility",
+  "version": "0.4.0",
+  "description": "Paper2code for reproducible research: turn papers into traceable Python and claim-level evidence.",
   "author": {
-    "name": "ReproScope contributors",
+    "name": "Awesome Reproducibility contributors",
     "url": "https://github.com/usama-shiranai90"
   },
   "license": "Apache-2.0",
   "keywords": ["reproducibility", "research", "machine-learning", "agents", "loop-engineering"],
   "skills": "./skills/",
   "interface": {
-    "displayName": "ReproScope",
-    "shortDescription": "Reproduce research claims with traceable agent loops",
-    "longDescription": "Ingest papers, extract atomic claims, reconstruct missing methods as traceable Python, plan bounded experiments, verify results, and publish an evidence-first reproduction trail.",
-    "developerName": "ReproScope contributors",
+    "displayName": "Awesome Reproducibility",
+    "shortDescription": "Paper2code for reproducible research",
+    "longDescription": "Turn research papers into runnable, traceable Python; extract atomic claims, reconstruct missing methods, run bounded experiments, and publish an evidence-first reproduction trail.",
+    "developerName": "Awesome Reproducibility contributors",
     "category": "Developer Tools",
     "capabilities": ["Research", "Code", "Verification"],
     "defaultPrompt": [

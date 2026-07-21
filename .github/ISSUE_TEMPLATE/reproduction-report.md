@@ -1,6 +1,6 @@
 ---
 name: Reproduction report
-about: Share the result of reproducing a paper with ReproScope
+about: Share the result of reproducing a paper with Awesome Reproducibility
 title: "[repro] <paper title>"
 labels: reproduction
 ---

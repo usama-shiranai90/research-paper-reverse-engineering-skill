@@ -1,6 +1,6 @@
 # Toy example paper
 
-A minimal paper in ReproScope's Markdown-first layout:
+A minimal paper in Awesome Reproducibility's Markdown-first layout:
 
 - `paper.md` — text, a block LaTeX equation, a Markdown results table, one figure link
 - `figures/fig1_curve.svg` — a text-based SVG figure (labels are parseable, no OCR)

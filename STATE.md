@@ -1,4 +1,4 @@
-# ReproScope state
+# Awesome Reproducibility state
 
 - Status: ready
 - Autonomy: L1 report-only
