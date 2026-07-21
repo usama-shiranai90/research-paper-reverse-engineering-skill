@@ -1,19 +1,19 @@
 {
-  "name": "repro-trail",
-  "version": "0.2.0",
+  "name": "reproscope",
+  "version": "0.3.0",
   "description": "Claim-by-claim paper reproduction with traceable Python reconstruction, bounded agent loops, and durable context.",
   "author": {
-    "name": "ReproTrail contributors",
+    "name": "ReproScope contributors",
     "url": "https://github.com/usama-shiranai90"
   },
   "license": "Apache-2.0",
   "keywords": ["reproducibility", "research", "machine-learning", "agents", "loop-engineering"],
   "skills": "./skills/",
   "interface": {
-    "displayName": "ReproTrail",
+    "displayName": "ReproScope",
     "shortDescription": "Reproduce research claims with traceable agent loops",
     "longDescription": "Ingest papers, extract atomic claims, reconstruct missing methods as traceable Python, plan bounded experiments, verify results, and publish an evidence-first reproduction trail.",
-    "developerName": "ReproTrail contributors",
+    "developerName": "ReproScope contributors",
     "category": "Developer Tools",
     "capabilities": ["Research", "Code", "Verification"],
     "defaultPrompt": [

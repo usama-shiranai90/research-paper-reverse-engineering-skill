@@ -1,9 +1,9 @@
 {
-  "name": "repro-trail",
-  "version": "0.1.0",
+  "name": "reproscope",
+  "version": "0.3.0",
   "description": "Reverse-engineer computer-science, machine-learning, and mathematics papers into runnable, traceable Python so already-published results can be validated. Ingests a paper Markdown-first (a .md paper plus its figure images and data files; PDFs and arXiv sources are converted to the same layout), extracts individually-testable claims, reconstructs the model architecture / mathematics / hyperparameters / algorithm as a Python codebase where every unit cites its source in the paper, plans and runs minimal experiments, and reports reproduced-vs-reported discrepancies as evidence rather than accusations.",
   "author": {
-    "name": "ReproTrail contributors"
+    "name": "ReproScope contributors"
   },
   "license": "Apache-2.0",
   "keywords": [

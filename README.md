@@ -1,193 +1,188 @@
-# ReproTrail
+# ReproScope
 
-**An open, agent-driven toolkit that reverse-engineers CS / ML / mathematics papers
-into runnable Python, so already-published results can be validated — claim by claim.**
+### Turn research papers into runnable, traceable reproductions.
 
-Some papers ship code and data. Many ship only a document and a table of numbers.
-ReproTrail points a coding agent at such a paper and produces a *reproduction trail*:
-the paper broken into individually-testable claims, the **method rebuilt as a Python
-codebase** when no code exists — the model architecture, the mathematics, the
-hyperparameters, and the algorithm, each traced back to where it came from in the paper
-— then minimal budget-aware experiments, and an honest comparison of reproduced-vs-
-reported results, published as a Trackio logbook.
+ReproScope is an agent-driven toolkit for reproducing claims from computer science,
+machine learning, and mathematics papers—even when the original code is missing.
+It converts a paper into atomic claims, reconstructs the method as Python, runs
+budget-aware experiments, and records exactly what reproduced, what did not, and why.
 
-**Scope: computer science, machine learning, and mathematics.** The pipeline assumes
-ML/CS artifacts — architectures, loss functions, training procedures, theorems — rather
-than general-science protocols, and reconstructs in **Python (PyTorch by default)**.
+[![CI](https://github.com/usama-shiranai90/reproscope/actions/workflows/validate.yml/badge.svg)](https://github.com/usama-shiranai90/reproscope/actions/workflows/validate.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Codex Plugin](https://img.shields.io/badge/Codex-plugin-111827)](.codex-plugin/plugin.json)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-D97757)](.claude-plugin/plugin.json)
 
-It is **Markdown-first**: the primary input is a `paper.md` alongside its companion
-files — figure images (`figures/*.png|svg`), table data (`tables/*.csv`), equations as
-inline/block LaTeX, and a bibliography. Raw PDFs and arXiv sources are accepted too;
-they're converted into that same Markdown + assets layout first, so the rest of the
-pipeline has one internal representation instead of three. Research images are treated
-as data — when a claim lives in an architecture diagram or a learning curve, the agent
-opens the image and reads it.
+> Reproduce evidence, not impressions. Every claim, assumption, code unit, and result
+> remains traceable to the paper.
 
-It was built with the [ICML 2026 Agent Reproductions challenge](https://huggingface.co/ICML-2026-agent-repro)
-in mind, but works for any paper you want to check.
+## Why ReproScope?
 
-## What it is
+Published results are often difficult to validate: code may be unavailable,
+hyperparameters may be incomplete, and a headline metric may hide several independent
+claims. ReproScope creates an auditable path from source material to evidence.
 
-A cross-agent plugin — one orchestrator plus seven focused **skills** — for Codex and
-Claude Code. The source tree is the distributable: each skill owns its reusable
-instructions and references, while repository-level state and loop contracts keep
-long reproductions bounded and resumable.
+- **Claim-level verification** — evaluate each result independently instead of giving
+  an entire paper a simplistic pass/fail verdict.
+- **Paper-to-Python reconstruction** — rebuild architectures, equations,
+  hyperparameters, and algorithms in PyTorch by default.
+- **Source traceability** — map generated modules and configuration values back to
+  sections, equations, tables, and figures.
+- **Explicit uncertainty** — record every missing detail in an assumptions ledger and
+  identify high-leverage choices.
+- **Bounded agent loops** — use budgets, stop conditions, maker/checker verification,
+  durable state, and human approval gates.
+- **Portable skills** — use the same focused workflow with Codex or Claude Code.
 
-```
-repro-trail/
-├── .codex-plugin/plugin.json        # Codex manifest
-├── .claude-plugin/plugin.json
-├── agents/
-│   └── reproduction-orchestrator.md      # drives the whole pipeline
-└── skills/
-    ├── context-packet/                    # bounded durable context + handoffs
-    ├── paper-ingest/                      # PDF/arXiv → structured paper
-    ├── claim-extraction/                  # paper → ledger of atomic claims
-    ├── method-reconstruction/             # equations → runnable code (the core reverse-engineering)
-    ├── reproduction-planning/             # claims → budgeted experiment plan
-    ├── discrepancy-analysis/              # reproduced vs reported → verdicts
-    └── trackio-logbook/                   # publish the trail, one page per claim
+## What it produces
+
+```text
+<paper-id>/
+├── CONTEXT.md          # bounded handoff context and next action
+├── paper/              # normalized Markdown, figures, tables, equations
+├── claims.jsonl        # atomic, source-linked claim ledger
+├── assumptions.md      # unspecified details and chosen interpretations
+├── experiments/        # runnable code, configs, logs, and metrics per claim
+├── environment.lock    # dependencies, hardware, and random seeds
+└── findings.md         # evidence, verdict, confidence, and limitations
 ```
 
-Repository control files sit beside the plugin:
+A reconstructed method follows a predictable contract:
 
-- `LOOP.md` defines the orient → triage → make → verify → gate → record cycle.
-- `STATE.md` is the durable project-level memory spine.
-- `loop-budget.md` caps retries, runtime, compute, downloads, and concurrency.
-- `loop-run-log.jsonl` is the append-only execution history.
+```text
+experiments/<method>/
+├── config.yaml         # stated and assumed hyperparameters
+├── model.py            # architecture mirroring paper terminology
+├── losses.py           # objectives and operators by equation
+├── data.py             # datasets, splits, and preprocessing
+├── train.py            # training or inference algorithm
+├── eval.py             # exact metrics required by the claims
+├── TRACE.md            # paper-to-code provenance map
+└── README.md           # setup, commands, assumptions, and limits
+```
 
-## Loop and context engineering
-
-ReproTrail treats an agent run as a control system, not a long prompt. Each iteration
-selects one claim, names an expected artifact and verifier, executes the cheapest
-faithful experiment in isolation, then writes evidence back to durable state. Human
-approval gates material compute, large downloads, publication, and external changes.
-
-Context is engineered as a bounded artifact. Every active paper gets a `CONTEXT.md`
-containing the current claim, evidence map, decisions, high-leverage assumptions,
-constraints, and exactly one next action. Raw paper text, code, and logs remain linked
-artifacts rather than being copied into the prompt. This makes handoffs reproducible
-and prevents conversation history from becoming hidden state.
+## Workflow
 
 ```mermaid
 flowchart LR
-  A[State + context] --> B[One atomic claim]
-  B --> C[Bounded plan]
-  C --> D[Maker]
-  D --> E[Verifier]
-  E --> F{Human gate}
-  F -->|safe| G[Evidence + run log]
-  F -->|approval needed| H[Escalate]
-  G --> A
+  A["Ingest paper"] --> B["Extract claims"]
+  B --> C["Build context"]
+  C --> D["Reconstruct method"]
+  D --> E["Plan bounded experiments"]
+  E --> F["Run + verify"]
+  F --> G["Analyze discrepancies"]
+  G --> H["Publish evidence trail"]
 ```
 
-## The pipeline
-
-| Phase | Skill | Output |
+| Phase | Skill | Primary artifact |
 |---|---|---|
-| Ingest | `paper-ingest` | `paper/structure.json` — sections, equations, tables, resolved figure images, artifacts (MD-first; PDF/arXiv converted in) |
-| Context | `context-packet` | `CONTEXT.md` — bounded objective, evidence map, decisions, constraints, and next action |
-| Extract | `claim-extraction` | `claims.jsonl` — atomic claims, tiered, with reported values |
-| Reconstruct | `method-reconstruction` | a runnable **Python project** (`model.py`, `losses.py`, `train.py`, `eval.py`, `config.yaml`, `TRACE.md`) + `assumptions.md` |
-| Plan | `reproduction-planning` | `experiments/plan.md` — minimal runs, cost vs budget |
-| Run | *(orchestrator)* | `experiments/<claim>/` — code, config, logs, metrics |
-| Analyze | `discrepancy-analysis` | `findings.md` — per-claim verdict + attribution |
-| Publish | `trackio-logbook` | public logbook, one page per claim |
-
-## Reverse engineering: paper → Python
-
-The heart of the toolkit is `method-reconstruction`. For an ML/CS paper with no code,
-it produces a small, uniform, **runnable Python project** — not a prose description —
-built around four extraction targets:
-
-- **Architecture** → `model.py` (modules, dimensions, connectivity; module names mirror
-  the paper; read from the architecture figure when needed)
-- **Mathematics** → `losses.py` / `ops.py` (one function per equation, paper notation
-  preserved, each headed by its equation id)
-- **Hyperparameters** → `config.yaml` (every value marked `stated` with a source, or
-  `assumed` with a ledger id)
-- **Algorithm / approach** → `train.py` (mirrors any `Algorithm N` step for step)
-  plus `eval.py` computing the exact metric the claim is about
-
-Two invariants make the output *validating* rather than merely plausible:
-**traceability** — every code unit cites its source in the paper via a `TRACE.md`
-map — and the **assumptions ledger** — every detail the paper omitted, the value you
-chose, and how much the result could swing if that guess is wrong. Theory-only papers
-are reconstructed as executable numerical checks of the key bounds/lemmas.
-
-See `skills/method-reconstruction/references/` for the full project contract and the
-per-target extraction patterns.
-
-## Design principles
-
-- **One claim at a time.** A paper isn't a single pass/fail. Partial reproduction is
-  the normal, useful outcome.
-- **The trail is the product.** Every guessed hyperparameter, dead end, and
-  simplification is logged. An `assumptions.md` you can audit is what separates an
-  honest reproduction from a lucky one.
-- **Discrepancy is evidence, not fraud.** A mismatch has many mundane causes — a bug
-  in *your* code, a missing detail, seed variance — before it is ever misconduct. The
-  toolkit documents arithmetic and attribution; humans draw conclusions and use proper
-  channels. See `skills/discrepancy-analysis/references/integrity-checks.md`.
-- **Budget-aware.** Assume limited compute. Spend it on the runs that resolve the most
-  claims per GPU-hour.
+| Ingest | `paper-ingest` | `paper/structure.json` |
+| Extract | `claim-extraction` | `claims.jsonl` |
+| Context | `context-packet` | `CONTEXT.md` |
+| Reconstruct | `method-reconstruction` | Traceable Python project |
+| Plan | `reproduction-planning` | `experiments/plan.md` |
+| Analyze | `discrepancy-analysis` | `findings.md` |
+| Publish | `trackio-logbook` | Evidence logbook |
 
 ## Quick start
 
-Clone and validate the plugin:
-
 ```bash
-git clone https://github.com/usama-shiranai90/repro-trail.git
-cd repro-trail
+git clone https://github.com/usama-shiranai90/reproscope.git
+cd reproscope
 python scripts/validate_plugin.py
 ```
 
-For Codex, install the repository as a local plugin or copy its `skills/` into your
-configured skill location. For Claude Code, use `.claude-plugin/plugin.json` with its
-local-plugin workflow. Both surfaces share the same skills and orchestration contract.
+Then give your coding agent a paper and a compute budget:
 
-Then just point it at a paper. Markdown + figures:
+```text
+Reproduce the central claims in arXiv:2401.01234. The authors released no code.
+Use PyTorch, keep the run under 20 GPU-hours, and ask before downloading large data.
+```
 
-> "Reproduce the central claims in `papers/dynamical-isometry/paper.md` — the figures
-> are in the same folder under `figures/`. The authors released no code. I have about
-> 20 GPU-hours of budget."
+Or start from a local Markdown paper with companion assets:
 
-…or an arXiv id (converted to Markdown + assets on the way in):
+```text
+Reproduce the central claims in papers/example/paper.md. Figures and tables are in
+the same directory. Build the smallest faithful smoke test before full experiments.
+```
 
-> "Reproduce the central claims in arXiv:2401.01234. The authors released no code."
+The orchestrator ingests the source, builds a claim ledger, reconstructs missing code,
+and proposes an experiment plan before spending material compute.
 
-The orchestrator will ingest, extract claims, reconstruct the method, propose a plan,
-and — after you approve the budget — run, analyze, and offer to publish a logbook.
+### Agent installation
 
-For the challenge specifically, authenticate and install Trackio first (see
-`skills/trackio-logbook/SKILL.md`), then let the publish phase write your logbook.
+- **Codex:** install this repository as a local plugin, or copy `skills/` into the
+  configured skills directory.
+- **Claude Code:** use `.claude-plugin/plugin.json` through the local-plugin workflow.
+
+Both integrations share the same skills, evidence schema, and loop contract.
+
+## Loop and context engineering
+
+ReproScope treats agent work as an observable control loop rather than one long
+prompt. Every iteration reads durable state, selects one unresolved claim, defines an
+artifact and verifier, performs the cheapest informative action, and records the
+outcome.
+
+- [`LOOP.md`](LOOP.md) defines the lifecycle, gates, and stop conditions.
+- [`STATE.md`](STATE.md) provides durable repository memory.
+- [`loop-budget.md`](loop-budget.md) caps retries, runtime, compute, and concurrency.
+- [`loop-run-log.jsonl`](loop-run-log.jsonl) stores append-only execution history.
+- `CONTEXT.md` keeps paper-specific handoffs compact and source-linked.
+
+Human approval is required before significant compute, large downloads, public
+publication, destructive actions, or claims about research misconduct.
+
+## Repository structure
+
+```text
+reproscope/
+├── .codex-plugin/      # Codex plugin manifest
+├── .claude-plugin/     # Claude Code compatibility manifest
+├── agents/             # end-to-end reproduction orchestrator
+├── skills/             # seven focused, independently validated skills
+├── examples/           # toy paper and complete reconstruction
+├── scripts/            # repository validation
+└── .github/            # CI and contribution templates
+```
+
+## Principles
+
+1. **The evidence trail is the product.** Log assumptions, dead ends, environment
+   details, and limitations—not only successful metrics.
+2. **Discrepancy is not misconduct.** Missing details, seeds, library versions,
+   dataset revisions, and implementation bugs are ordinary explanations that must be
+   investigated first.
+3. **Small faithful runs come first.** A deterministic smoke test is more valuable
+   than an ambitious experiment that cannot be audited or completed.
+4. **Humans retain judgment.** Agents gather and check evidence; people approve
+   budgets, publication, and consequential interpretations.
+
+## Project status
+
+ReproScope is an early-stage open-source project. The plugin structure, core skills,
+loop controls, CI validation, and a toy reconstruction are available. Real-world
+paper evaluations and additional domain packs are the next priority.
 
 ## Contributing
 
-This is meant to be an open project — good places to help:
+Contributions are welcome, especially:
 
-- **More ingest backends** (better table/figure extraction, LaTeX-source parsing).
-- **Domain packs**: the pipeline targets CS/ML/math, but reconstruction detail and
-  claim patterns differ by subfield (vision, NLP/LLMs, RL, generative models,
-  theory/optimization, systems). Add `references/` for a subfield.
-- **More consistency checks** in `discrepancy-analysis` — always with the same
-  discipline: state the arithmetic, list benign causes, never accuse.
-- **Eval sets**: realistic prompts + known-good outcomes so skill quality can be
-  measured (see the skill-creator workflow for the eval harness).
+- ingest backends for better figure, table, and LaTeX extraction;
+- domain packs for vision, NLP, reinforcement learning, systems, and theory;
+- consistency checks and reproducibility evaluation sets;
+- documented reproduction case studies.
 
-Please keep the core commitment intact: **the tool produces careful, checkable
-evidence and helps reproduce honest work — it does not accuse people.**
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for validation and contribution conventions.
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request. Please keep
+the central commitment intact: produce careful, checkable evidence without making
+unsupported accusations.
 
 ## Acknowledgements
 
-The repository's loop structure adapts the primitives described by
+The control-loop design adapts concepts from
 [Cobus Greyling's Loop Engineering](https://cobusgreyling.github.io/loop-engineering/):
-skills, durable state, isolated work, maker/checker verification, connectors, budgets,
-observability, and human gates. ReproTrail applies those ideas specifically to
-claim-by-claim research reproduction.
+skills, durable state, isolated work, maker/checker verification, budgets,
+observability, connectors, and human gates.
 
 ## License
 
-Apache-2.0.
+Licensed under the [Apache License 2.0](LICENSE).

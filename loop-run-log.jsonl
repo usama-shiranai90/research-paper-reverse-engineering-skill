@@ -1,1 +1,1 @@
-{"schema":"repro-trail.loop-run.v1","note":"Append one JSON object per completed or stopped run; never rewrite prior records."}
+{"schema":"reproscope.loop-run.v1","note":"Append one JSON object per completed or stopped run; never rewrite prior records."}

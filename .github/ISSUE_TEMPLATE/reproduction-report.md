@@ -1,6 +1,6 @@
 ---
 name: Reproduction report
-about: Share the result of reproducing a paper with ReproTrail
+about: Share the result of reproducing a paper with ReproScope
 title: "[repro] <paper title>"
 labels: reproduction
 ---
