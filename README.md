@@ -1,4 +1,4 @@
-# Awesome Reproducibility
+# Reproducibility Agent
 
 ### Paper2Code for reproducible research.
 
