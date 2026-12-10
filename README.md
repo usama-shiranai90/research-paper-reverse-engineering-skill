@@ -1,6 +1,6 @@
 # Paper Forensics
 
-### A Claude skill that audits research papers and their code.
+### A Claude skill that reverse-engineers and audits research papers and their code.
 
 Give Claude a paper, with or without a GitHub link. It reverse-engineers the paper
 into a checkable specification (claims, architecture, equations, hyperparameters,
@@ -9,7 +9,7 @@ numbers, audits the authors' repository line by line against that specification,
 rebuilds the method when no code was released, and gives every claim a verdict and
 the paper an evidence-based credibility rating.
 
-[![validate](https://github.com/usama-shiranai90/paper-forensics/actions/workflows/validate.yml/badge.svg)](https://github.com/usama-shiranai90/paper-forensics/actions/workflows/validate.yml)
+[![validate](https://github.com/usama-shiranai90/research-paper-reverse-engineering-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/usama-shiranai90/research-paper-reverse-engineering-skill/actions/workflows/validate.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Claude skill](https://img.shields.io/badge/Claude-skill-D97757)](skills/paper-forensics/SKILL.md)
 
@@ -64,7 +64,7 @@ See [verdicts-and-rating.md](skills/paper-forensics/references/verdicts-and-rati
 ### Claude Code (plugin)
 
 ```text
-/plugin marketplace add usama-shiranai90/paper-forensics
+/plugin marketplace add usama-shiranai90/research-paper-reverse-engineering-skill
 /plugin install paper-forensics@paper-forensics
 ```
 
@@ -73,15 +73,16 @@ See [verdicts-and-rating.md](skills/paper-forensics/references/verdicts-and-rati
 Copy the skill folder into your personal or project skills directory:
 
 ```bash
-git clone https://github.com/usama-shiranai90/paper-forensics.git
-cp -r paper-forensics/skills/paper-forensics ~/.claude/skills/        # all projects
-# or: cp -r paper-forensics/skills/paper-forensics .claude/skills/   # this project only
+git clone https://github.com/usama-shiranai90/research-paper-reverse-engineering-skill.git
+cd research-paper-reverse-engineering-skill
+cp -r skills/paper-forensics ~/.claude/skills/        # all projects
+# or: cp -r skills/paper-forensics <your-project>/.claude/skills/   # one project
 ```
 
 ### Claude.ai and Claude Desktop
 
 1. Download `paper-forensics.zip` from the
-   [latest release](https://github.com/usama-shiranai90/paper-forensics/releases/latest).
+   [latest release](https://github.com/usama-shiranai90/research-paper-reverse-engineering-skill/releases/latest).
 2. In Claude's settings, turn on code execution and upload the zip as a custom
    skill (in the Skills section; the exact menu location can change between app
    versions).
