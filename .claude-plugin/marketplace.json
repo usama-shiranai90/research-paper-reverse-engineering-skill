@@ -1,0 +1,20 @@
+{
+  "name": "paper-forensics",
+  "owner": {
+    "name": "Paper Forensics contributors",
+    "url": "https://github.com/usama-shiranai90"
+  },
+  "metadata": {
+    "description": "Evidence-first auditing of research papers and their code."
+  },
+  "plugins": [
+    {
+      "name": "paper-forensics",
+      "source": "./",
+      "description": "Forensic audit of research papers and their code, with claim-level verdicts and an evidence-based credibility rating.",
+      "version": "1.0.0",
+      "category": "research",
+      "keywords": ["research-integrity", "reproducibility", "peer-review", "code-audit"]
+    }
+  ]
+}

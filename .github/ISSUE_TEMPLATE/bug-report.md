@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something in a skill or the pipeline misbehaves
+about: Something in the skill or the pipeline misbehaves
 title: "[bug] <summary>"
 labels: bug
 ---
@@ -11,4 +11,4 @@ labels: bug
 
 **Paper / input that triggered it** (format, size):
 
-**Which skill or phase:**
+**Which phase:**

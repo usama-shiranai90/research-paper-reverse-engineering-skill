@@ -1,33 +1,8 @@
-# Reproduction working directories (per-paper state produced at runtime)
-/runs/
-*/experiments/
-*/paper/structure.json
-findings.md
-assumptions.md
-claims.jsonl
-environment.lock
+# Audit workspaces created when running the skill inside this repo
+/paper-forensics/
 
-# Datasets, checkpoints, large research assets
-data/
-datasets/
-*.ckpt
-*.pt
-*.pth
-*.safetensors
-*.npz
-
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.ipynb_checkpoints/
-*.egg-info/
-
-# Trackio / logs
-trackio_logs/
-*.log
-wandb/
+# Release artifacts
+*.zip
 
 # OS / editor
 .DS_Store
@@ -35,11 +10,9 @@ wandb/
 .vscode/
 *.swp
 
-# Local source bundles and design inputs (source tree is authoritative)
+# Local source bundles, design inputs and root-level scratch files
 *.plugin
 *.bundle
 /resource/
-
-# Root-level extraction scratch files retained outside version control
 /SKILL.md
 /losses.py
