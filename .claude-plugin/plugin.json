@@ -1,20 +1,22 @@
 {
-  "name": "awesome-reproducibility",
-  "version": "0.4.0",
-  "description": "Paper2code for reproducible research. Reverse-engineer computer-science, machine-learning, and mathematics papers into runnable, traceable Python; test atomic claims with bounded experiments; and report discrepancies as evidence rather than accusations.",
+  "name": "paper-forensics",
+  "version": "1.0.0",
+  "description": "Forensic audit of research papers and their code: reverse-engineers the paper into a checkable spec, checks math, statistics, figures and experimental design, audits the authors' GitHub repo against the paper, rebuilds the method when no code exists, and grades each claim's credibility with evidence.",
   "author": {
-    "name": "Awesome Reproducibility contributors"
+    "name": "Paper Forensics contributors",
+    "url": "https://github.com/usama-shiranai90"
   },
+  "homepage": "https://github.com/usama-shiranai90/paper-forensics",
+  "repository": "https://github.com/usama-shiranai90/paper-forensics",
   "license": "Apache-2.0",
   "keywords": [
+    "research-integrity",
     "reproducibility",
-    "research",
-    "agents",
+    "peer-review",
+    "paper-audit",
+    "code-audit",
     "metascience",
     "machine-learning",
-    "reverse-engineering",
-    "icml",
-    "trackio"
-  ],
-  "agents": ["./agents"]
+    "statistics"
+  ]
 }

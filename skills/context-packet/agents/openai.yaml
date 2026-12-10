@@ -1,4 +1,0 @@
-interface:
-  display_name: "Context Packet"
-  short_description: "Build bounded, durable context for reproduction runs"
-  default_prompt: "Build or refresh the context packet for this paper reproduction."

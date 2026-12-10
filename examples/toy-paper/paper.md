@@ -24,6 +24,6 @@ See `tables/table1_results.csv` for per-seed values.
 
 ![Figure 1: test accuracy vs epoch for both models.](figures/fig1_curve.svg)
 
-## Notes
-Weight init and exact seed values are unspecified here on purpose — a faithful
-reproduction must assume them and log the assumption.
+## Code and data availability
+Code to reproduce all results is released in the `repo/` directory next to this
+paper. CIFAR-10 is publicly available.

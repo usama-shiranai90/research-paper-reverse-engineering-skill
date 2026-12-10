@@ -1,17 +1,16 @@
 ---
-name: Skill / ingest / domain-pack request
-about: Propose a new skill, ingest backend, or domain pack
-title: "[skill] <short name>"
+name: Check / domain pack request
+about: Propose a new consistency check, red flag, or domain pack
+title: "[check] <short name>"
 labels: enhancement
 ---
 
-**What should it do?**
+**What should it detect?**
 
-**When should it trigger?** (phrases a user would actually say)
+**Which phase?** ingest / claims / math / stats / figures / design / code / reconstruction / runs / rating
 
-**Which phase does it belong to?** ingest / claims / reconstruction / planning / analysis / publish
+**How is it computed or recognized?** (formula, pattern, decision rule)
 
-**Expected inputs and outputs:**
+**Benign explanations that must be listed with it:**
 
-**Does it touch discrepancy reporting?** If so, how does it preserve the
-evidence-not-accusation rule?
+**Suggested severity:** critical / major / minor / note
